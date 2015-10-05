@@ -4,6 +4,7 @@
 ### address & auth
 * hostname: review.webknossos.brain.mpg.de
 * usernames&passwords: same as on the other servers
+
 ### database
 * port: 27017
 * authentication: None
