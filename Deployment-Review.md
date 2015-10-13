@@ -31,3 +31,20 @@ sudo apt-get install oxalis-review=VERSION_NUMBER
 #e.g. sudo apt-get install oxalis-review=1.0.0-1744
 sudo service oxalis-review restart
 ```
+
+## Initial data creation
+If the initial data on the review server needs to be generated again, the following steps need to be executed:
+
+1. drop the database e.g. using the mongo shell
+```
+use oxalis-review
+db.dropDatabase()
+```
+2. Restart the oxalis server
+```
+sudo service oxalis-review restart
+```
+3. Make sure all datasets are available for all teams:
+```
+db.getCollection('dataSets').find({}, {"$set" : {"allowedTeams" : ["Team 1","Team 2","Team 3","Team 4","Team 5"]}})
+```
