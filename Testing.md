@@ -37,6 +37,7 @@ describe("A suite", function() {
 
 ## Helpers
 
+[PageObject Pattern](http://martinfowler.com/bliki/PageObject.html)
 All major wK pages (e.g. Dashboard, Users List, etc) should be wrapped in Page Class that has convenience methods for navigating to the page and access certain buttons / DOM elements.
 
 ```
