@@ -9,8 +9,8 @@ webKnossos support both unit tests and integration/end-to-end (E2E) tests.
 ## Running Tests
 ```
 ./start
-npm run webdriver-start
-npm run test
+npm run webdriver
+npm test
 ```
 
 ## Protractor
