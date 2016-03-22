@@ -44,7 +44,7 @@ db.dropDatabase()
 ```
 sudo service oxalis-review restart
 ```
-3. Make sure all datasets are available for all teams:
+3. Make sure all datasets are available for all teams: (wait until initial data creation is finished)
 ```
 db.getCollection('dataSets').update({}, {"$set" : {"allowedTeams" : ['Team 1', 'Team 2', 'Team 3', 'Team 4', 'Team 5']}}, {"multi" : true})
 ```
