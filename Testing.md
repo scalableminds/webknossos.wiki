@@ -7,17 +7,16 @@ webKnossos support both unit tests and integration/end-to-end (E2E) tests.
 - node v0.12+
 
 ## Running Tests
-```
-./start
-npm run webdriver
-npm test
+```bash
+npm test  # For unit and E2E tests
+sbt test  # For E2E tests only
 ```
 
 ## Jasmine
 
 All tests are run as [Jasmine](http://jasmine.github.io/2.3/introduction.html) tests. Jasmine can be used to write plain old unit tests or rely on Protractor to access DOM elements for E2E tests.
 
-```
+```js
 describe("A suite", function() {
   it("contains spec with an expectation", function() {
     expect(true).toBe(true);
@@ -62,13 +61,32 @@ describe "Unit", ->
 
 All E2E tests live in the `app/assets/javascripts/test` directory and end with `.2e2.coffee`.
 
+### Test DB
+
+For the E2E tests, the DB dump stored in `testdb/` is imported into the `oxalis-testing` DB. This happens automatically.
+
+In order to change the test db, perform the following steps:
+
+```bash
+# Drop the play-oxalis db
+tools/dropDB.sh
+
+# Import the testdb into play-oxalis
+tools/import_export/import.sh play-oxalis testdb
+
+# Do appropriate changes to the db...
+
+# Export play-oxalis, overwriting the existing testdb dump
+tools/import_export/export.sh play-oxalis testdb
+```
+
 ### Protractor
 
 [Link to API](https://angular.github.io/protractor/#/api). 
 
 Protractor is a wedriver/selenium abstraction that allows for easy access to DOM elements. See `Helpers` section below for advice.
 
-```
+```coffee
 explorativeTab = element(By.css("#tab-explorative"))
 ```
 
@@ -78,7 +96,7 @@ explorativeTab = element(By.css("#tab-explorative"))
 
 All major wK pages (e.g. Dashboard, Users List, etc) should be wrapped in Page Class that has convenience methods for navigating to the page and access certain buttons / DOM elements.
 
-```
+```coffee
 class Dashboard extends BaseTestPage
 
   get : ->
@@ -91,6 +109,6 @@ class Dashboard extends BaseTestPage
 
 All protractor calls to elements should make sure that the element is already rendered / available in the DOM by waiting for it. Selecting an element through a CSS selection is easily done through the helper method `XYZ()`.
 
-```
+```coffee
 element = XYZ("#tab-explorative")
 ```
