@@ -8,6 +8,7 @@
 * Add addons `salt "<hostname>" grains.append addon nginx` (nginx, mongodb, jdk, repo_user)
 * Install webKnossos `apt-cache madison oxalis-relase`, `apt-get install oxalis-release=1.0.0-2637`
 * Setup DNS and domains
+* Buy and setup a SSL certificate
 * Setup webKnossos teams
 * Send out credentials
 * Setup server maintenance
