@@ -2,9 +2,9 @@
 * Buy a server (and wait for it to be delivered)
 * (Setup hardware RAID)
 * Bootstrap Salt and apply user states
-* Install java, mongodb, nginx, WebKnossos
+* Install java, mongodb, nginx, webKnossos
 * Setup DNS and domains
-* Setup WebKnossos teams
+* Setup webKnossos teams
 * Send out credentials
 * Setup server maintenance
   * Logrotation
