@@ -10,4 +10,5 @@
   * Logrotation
   * iptables
   * automatic updates of important packages
+  * swap
   * etc.
