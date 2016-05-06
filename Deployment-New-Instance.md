@@ -6,7 +6,7 @@
 * Add users and groups (`$SALTYSCM/pillar/{groups.sls,binary-data.sls}`), add password (`$SALTYSCM/salt/users/mksecurehash.sh` -> `$SALTYSCM/pillar/secret/binary-data/init.sls`)
 * Add roles `salt "<hostname>" grains.append role binaryDataHost`
 * Add addons `salt "<hostname>" grains.append addon nginx` (nginx, mongodb, jdk, repo_user)
-* Install webKnossos
+* Install webKnossos `apt-get install oxalis-release=1.0.0-2637`
 * Setup DNS and domains
 * Setup webKnossos teams
 * Send out credentials
