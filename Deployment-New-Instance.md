@@ -1,6 +1,6 @@
 ## High-level guide
 * Buy a server (and wait for it to be delivered)
-* Setup RAI, partitions and hostname (in rescue system)
+* Setup RAID, partitions and hostname (in rescue system)
 * Bootstrap Salt (`debian-jessie-bootstrap.sh`), accept key on master (`salt-key -a <hostname>`)
 * Add organization `salt "<hostname>" grains.setval organization scm`
 * Add users and groups (`$SALTYSCM/pillar/{groups.sls,binary-data.sls}`), add password (`$SALTYSCM/salt/users/mksecurehash.sh` -> `$SALTYSCM/pillar/secret/binary-data/init.sls`)
