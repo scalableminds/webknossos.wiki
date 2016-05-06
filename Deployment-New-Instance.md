@@ -3,9 +3,9 @@
 * Setup RAI, partitions and hostname (in rescue system)
 * Bootstrap Salt (`debian-jessie-bootstrap.sh`), accept key on master (`salt-key -a <hostname>`)
 * Add organization `salt "<hostname>" grains.setval organization scm`
-* Add users and groups
+* Add users and groups (`$SALTYSCM/pillar/{groups.sls,binary-data.sls}`), add password (`$SALTYSCM/salt/users/mksecurehash.sh` -> `$SALTYSCM/pillar/secret/binary-data/init.sls`)
 * Add roles `salt "<hostname>" grains.append role binaryDataHost`
-* Add addons `salt "<hostname>" grains.append addon nginx` (nginx, mongodb, jdk)
+* Add addons `salt "<hostname>" grains.append addon nginx` (nginx, mongodb, jdk, repo_user)
 * Install webKnossos
 * Setup DNS and domains
 * Setup webKnossos teams
