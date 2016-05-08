@@ -17,3 +17,21 @@
   * automatic updates of important packages
   * swap
   * etc.
+
+## Systemd unit file 
+/lib/systemd/system/oxalis-release.service
+```
+[Unit]
+Description=oxalis-release
+
+[Service]
+ExecStart=/usr/lib/oxalis-release/bin/oxalis -Dlogger.file=/usr/lib/oxalis-release/syslogger.xml -Dconfig.file=/usr/lib/oxalis-release/conf/application_external.conf -Dhttp.port=10637 -Dmongodb.db=oxalis-release
+Type=simple
+PIDFile=/usr/lib/oxalis-release/RUNNING_PID
+Restart=always
+User=oxalis-release
+WorkingDirectory=/usr/lib/oxalis-release
+
+[Install]
+WantedBy=multi-user.target
+```
