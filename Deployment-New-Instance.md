@@ -9,7 +9,7 @@
 * Install webKnossos `apt-cache madison oxalis-relase`, `apt-get install oxalis-release=1.0.0-2637`
 * Setup DNS and domains
 * Buy and setup a SSL certificate
-* Setup webKnossos teams
+* Setup webKnossos teams `mongo localhost/oxalis-release` `db.teams.insert({ "name" : "West Virginia University", "roles" : [ { "name" : "user" }, { "name" : "admin" } ] })`
 * Send out credentials
 * Setup server maintenance
   * Logrotation
