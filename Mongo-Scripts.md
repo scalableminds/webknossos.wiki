@@ -1,0 +1,20 @@
+#### Find the logged tracing time in an interval and print as CSV
+
+```javascript
+db.getCollection('timeSpans').find({"timestamp" : {"$gte": 1464530400000, "$lte": 1464539400000}}).forEach(function(el){
+    if(el.annotation){
+        var user = db.users.find({"_id" : el._user})
+        var annotation = db.annotations.find({"_id": ObjectId(el.annotation)})
+        if(user.hasNext() && annotation.hasNext() && annotation[0].typ == "Task"){
+            print(user[0].email + ", " + el.time)
+        }
+    }
+})
+```
+Result
+```
+marcowerr@gmail.com, 19593
+devrimacay@hotmail.de, 67548
+o_brandt@hotmail.de, 21971
+...
+```
