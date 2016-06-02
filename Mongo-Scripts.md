@@ -1,8 +1,10 @@
 #### Find the logged tracing time in an interval and print as CSV
 
 ```javascript
+var checkForHexRegExp = new RegExp("^[0-9a-fA-F]{24}$");
+
 db.getCollection('timeSpans').find({"timestamp" : {"$gte": 1464530400000, "$lte": 1464539400000}}).forEach(function(el){
-    if(el.annotation){
+    if(el.annotation && checkForHexRegExp.test(el.annotation)){
         var user = db.users.find({"_id" : el._user})
         var annotation = db.annotations.find({"_id": ObjectId(el.annotation)})
         if(user.hasNext() && annotation.hasNext() && annotation[0].typ == "Task"){
