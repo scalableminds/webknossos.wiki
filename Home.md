@@ -1,13 +1,16 @@
 ### NML Specifications
-1. [[NML-Specification]]
+- [[NML-Specification]]
 
-### Deployment
-1. [Review](Deployment-Review)
-2. [New Instance](Deployment-New-Instance)
-2. [Oxalis One Info](Oxalis-One-Info)
+### Infrastructure
+
+- [Continious Integration](CI)
+- Deployment
+  - [Review](Deployment-Review)
+  - [New Instance](Deployment-New-Instance)
+  - [Oxalis One Info](Oxalis-One-Info)
 
 ### Helpers
-1. [Mongo scripts](Mongo-Scripts)
+- [Mongo scripts](Mongo-Scripts)
 
 ### Testing
-1. [[Testing]]
+- [[Testing]]
