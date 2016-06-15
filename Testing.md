@@ -115,4 +115,4 @@ element = XYZ("#tab-explorative")
 
 ## CI
 
-All tests are run by our CI on each commit. More details are on [the respective wiki page](../CI).
+All tests are run by our CI on each commit. More details are on [the respective wiki page](CI).
