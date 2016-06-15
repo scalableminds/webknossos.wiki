@@ -39,4 +39,4 @@ TODO! (have a [link](https://hub.docker.com/r/scalableminds) meanwhile)
 ## Slack
 
 The current deployment for production is triggered via Slack, by calling `hubot salt ...`.
-This triggers [Saltstack](../Saltstack) to deploy things. For more details, see [the hubot script](https://github.com/scalableminds/hubot/blob/slack/scripts/salt.coffee).
+This triggers [Saltstack](Saltstack) to deploy things. For more details, see [the hubot script](https://github.com/scalableminds/hubot/blob/slack/scripts/salt.coffee).
