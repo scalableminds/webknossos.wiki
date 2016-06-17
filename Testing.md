@@ -8,7 +8,7 @@ webKnossos support both unit tests and integration/end-to-end (E2E) tests.
 
 ## Running Tests
 ```bash
-npm test  # For unit and E2E tests
+npm test  # For frontend unit tests
 sbt test  # For E2E tests only
 ```
 
