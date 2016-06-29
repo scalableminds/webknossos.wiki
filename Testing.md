@@ -3,18 +3,23 @@
 webKnossos support both unit tests and integration/end-to-end (E2E) tests.
 
 ## Requirements
-- Google Chrome with webdriver support
+- Google Chrome with webdriver support (v45+)
 - node v0.12+
+- java for Selenium
 
 ## Running Tests
 ```bash
 npm test  # For frontend unit tests
-sbt test  # For E2E tests only
+sbt test  # For E2E tests only (using a dedicated test DB)
 ```
 
+E2E can also be run on directly, as long as a wK instance is running in background
+```
+npm test-e2e  # For E2E tests
+```
 ## Jasmine
 
-All tests are run as [Jasmine](http://jasmine.github.io/2.3/introduction.html) tests. Jasmine can be used to write plain old unit tests or rely on Protractor to access DOM elements for E2E tests.
+Both unit/E2E tests are run using the [Jasmine](http://jasmine.github.io/2.3/introduction.html) test runner. 
 
 ```js
 describe("A suite", function() {
@@ -26,7 +31,7 @@ describe("A suite", function() {
 
 ## Unit Tests
 
-All unit tests live in the `app/assets/javascripts/test` directory and end with `.spec.coffee`. They are run by `jasmine-node` inside the node environment, but could just as well be run by protractor.
+All unit tests live in the `app/assets/javascripts/test` directory and end with `.spec.coffee`. They are run by `jasmine-node` inside the node environment.
 
 Here's is a commented unit test skeleton:
 
@@ -80,14 +85,18 @@ tools/import_export/import.sh play-oxalis testdb
 tools/import_export/export.sh play-oxalis testdb
 ```
 
-### Protractor
+### WebdriverIO
 
-[Link to API](https://angular.github.io/protractor/#/api). 
+[Link to API](http://webdriver.io/api.html). 
 
-Protractor is a wedriver/selenium abstraction that allows for easy access to DOM elements. See `Helpers` section below for advice.
+WebdriverIO is a wedriver/selenium abstraction that allows for easy access to DOM elements. See `Helpers` section below for advice. Running webdriverio test for the first time should download the `selenium_standalone_server.jar`that is need to actually control any browser.
+
+Webdriver is configured with the `wdio.conf.js` file.
 
 ```coffee
-explorativeTab = element(By.css("#tab-explorative"))
+button = browser.element("#mybutton")
+button.click()
+button.getText()
 ```
 
 ### Helpers
@@ -100,18 +109,14 @@ All major wK pages (e.g. Dashboard, Users List, etc) should be wrapped in Page C
 class Dashboard extends BaseTestPage
 
   get : ->
-    browser.get '/dashboard'
+    browser.url("/dashboard")
 
   clickButton : ->
-     return @waitForButton()
-      .then (btn) -> btn.click()
+     return browser.waitForExists("#mybutton").click
 ```
 
-All protractor calls to elements should make sure that the element is already rendered / available in the DOM by waiting for it. Selecting an element through a CSS selection is easily done through the helper method `XYZ()`.
+All webdriverio calls to elements should make sure that the element is already rendered / available in the DOM by waiting for it. 
 
-```coffee
-element = XYZ("#tab-explorative")
-```
 
 ## CI
 
