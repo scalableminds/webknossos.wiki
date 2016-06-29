@@ -15,7 +15,7 @@ sbt test  # For E2E tests only (using a dedicated test DB)
 
 E2E can also be run on directly, as long as a wK instance is running in background
 ```
-npm test-e2e  # For E2E tests
+npm run test-e2e  # For E2E tests
 ```
 ## Jasmine
 
@@ -92,6 +92,7 @@ tools/import_export/export.sh play-oxalis testdb
 WebdriverIO is a wedriver/selenium abstraction that allows for easy access to DOM elements. See `Helpers` section below for advice. Running webdriverio test for the first time should download the `selenium_standalone_server.jar`that is need to actually control any browser.
 
 Webdriver is configured with the `wdio.conf.js` file.
+
 
 ```coffee
 button = browser.element("#mybutton")
