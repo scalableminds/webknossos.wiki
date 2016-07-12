@@ -10,6 +10,7 @@
 * Setup DNS and domains
 * Buy and setup a SSL certificate
 * Setup webKnossos teams `mongo localhost/oxalis-release` `db.teams.insert({ "name" : "West Virginia University", "roles" : [ { "name" : "user" }, { "name" : "admin" } ] })`
+* set `LC_ALL=en_US.UTF-8` in `/etc/environment`
 * Send out credentials
 * Setup server maintenance
   * Logrotation
