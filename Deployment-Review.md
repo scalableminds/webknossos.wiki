@@ -21,7 +21,7 @@ apt-cache madison oxalis-review
 ```bash
 sudo apt-get update
 sudo apt-get install oxalis-review
-sudo service oxalis-review restart
+sudo systemctl restart oxalis-review
 ```
 
 ### Installing a specific version
@@ -29,7 +29,7 @@ sudo service oxalis-review restart
 sudo apt-get update
 sudo apt-get install oxalis-review=VERSION_NUMBER
 #e.g. sudo apt-get install oxalis-review=1.0.0-1744
-sudo service oxalis-review restart
+sudo systemctl restart oxalis-review
 ```
 
 ## Initial data creation
@@ -42,7 +42,7 @@ db.dropDatabase()
 ```
 2. Restart the oxalis server
 ```
-sudo service oxalis-review restart
+sudo systemctl restart oxalis-review
 ```
 3. Make sure all datasets are available for all teams: (wait until initial data creation is finished)
 ```
