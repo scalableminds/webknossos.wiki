@@ -22,7 +22,7 @@ o_brandt@hotmail.de, 21971
 ```
 
 ### Undelete all tasks by project
-```
+```javascript
 db.getCollection('tasks').find({"_project" : "XYZ", "isActive" : false}).forEach(function (task) {
   db.annotations.update({"_task" : task._id}, {"$set" : {"isActive" : true}}, {"multi" : true})
 });
