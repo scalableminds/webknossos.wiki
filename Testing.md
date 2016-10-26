@@ -36,15 +36,15 @@ All unit tests live in the `app/assets/javascripts/test` directory and end with 
 Here's is a commented unit test skeleton:
 
 ```js
-# mock-require is used to mock require modules
+// mock-require is used to mock require modules
 import mockRequire from "mock-require";
-# sinon is used for function mocks
+// sinon is used for function mocks
 import sinon from "sinon";
-# run-async is a helper to run code (e.g. assertions) asynchronously
+// run-async is a helper to run code (e.g. assertions) asynchronously
 import runAsync from "../../helpers/run-async";
 
 mockRequire("../../../some/unit/dependency", {
-  # Construct mock to be passed to the unit under test...
+  // Construct mock to be passed to the unit under test...
 });
 
 import Unit from "../../../unit/under/test";
