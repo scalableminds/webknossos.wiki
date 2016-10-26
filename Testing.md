@@ -94,13 +94,16 @@ tools/import_export/export.sh play-oxalis testdb
 
 WebdriverIO is a wedriver/selenium abstraction that allows for easy access to DOM elements. See `Helpers` section below for advice. Running webdriverio test for the first time should download the `selenium_standalone_server.jar`that is need to actually control any browser.
 
-Webdriver is configured with the `wdio.conf.js` file.
+Webdriver is configured with the `wdio.conf.js` file. Almost all WebdriverIO's command are async and can be chained together nicely
 
 
 ```js
-button = browser.element("#mybutton")
-button.click()
-button.getText()
+browser
+  .click("#mybutton")
+  .getText("#mybutton")
+  .then(function(text) {
+    console.log(text);
+  });
 ```
 
 ### Helpers
@@ -109,14 +112,20 @@ button.getText()
 
 All major wK pages (e.g. Dashboard, Users List, etc) should be wrapped in Page Class that has convenience methods for navigating to the page and access certain buttons / DOM elements.
 
-```coffee
-class Dashboard extends BaseTestPage
+```js
+class Dashboard {
 
-  get : ->
-    browser.url("/dashboard")
 
-  clickButton : ->
-     return browser.waitForExists("#mybutton").click
+  get() {
+    browser.url("/dashboard");
+  }
+
+  clickButton() {
+     return browser
+       .waitForExists("#mybutton")
+       .click("#mybutton");
+  }
+}
 ```
 
 All webdriverio calls to elements should make sure that the element is already rendered / available in the DOM by waiting for it. 
