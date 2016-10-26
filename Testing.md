@@ -143,6 +143,7 @@ There is several things you can do:
 - You can use `console.log()` in all your tests. The output is visible in the CLI.
 - You can interrupt the test and go into the browser to use the Chrome DevTools by calling `browser.debug();` in your tests.
 - To visually confirm problems try `browser.pause(intervalInMS);` or `browser.saveScreenshot(foo.png);`.
+- [Read the WebriverIO Debug Page](http://webdriver.io/guide/testrunner/debugging.html)
 - Ask on the [WebdriverIO gitter](https://gitter.im/webdriverio/webdriverio).
   
 ## CI
