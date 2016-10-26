@@ -19,7 +19,7 @@ npm run test-e2e  # For E2E tests
 ```
 ## Jasmine
 
-Both unit/E2E tests are run using the [Jasmine](http://jasmine.github.io/2.3/introduction.html) test runner. 
+Both unit/E2E tests are run using the [Jasmine](http://jasmine.github.io/2.3/introduction.html) test runner and are written in ES6. 
 
 ```js
 describe("A suite", function() {
@@ -31,40 +31,43 @@ describe("A suite", function() {
 
 ## Unit Tests
 
-All unit tests live in the `app/assets/javascripts/test` directory and end with `.spec.coffee`. They are run by `jasmine-node` inside the node environment.
+All unit tests live in the `app/assets/javascripts/test` directory and end with `.spec.js`. They are run by `jasmine-node` inside the node environment.
 
 Here's is a commented unit test skeleton:
 
-```coffee
+```js
 # mock-require is used to mock require modules
-mockRequire = require("mock-require")
+import mockRequire from "mock-require";
 # sinon is used for function mocks
-sinon = require("sinon")
+import sinon from "sinon";
 # run-async is a helper to run code (e.g. assertions) asynchronously
-runAsync = require("../../helpers/run-async")
+import runAsync from "../../helpers/run-async";
 
 mockRequire("../../../some/unit/dependency", {
   # Construct mock to be passed to the unit under test...
-})
+});
 
-Unit = require("../../../unit/under/test")
+import Unit from "../../../unit/under/test";
 
-describe "Unit", ->
+describe("Unit", function() {
 
-  it "should call x.foo() asynchronously", (done) ->
+  it("should call x.foo() asynchronously", function(done) {
 
-    x = {foo : sinon.stub()}
-    Unit.bar(x)
+    const x = {foo : sinon.stub()};
+    Unit.bar(x);
 
     runAsync([
-      ->
-        expect(x.foo.called).toBe(true)
-        done()
-    ])
+      => {
+        expect(x.foo.called).toBe(true);
+        done();
+      }
+    ]);
+  })
+})
 ```
 ## End-to-End (E2E) tests
 
-All E2E tests live in the `app/assets/javascripts/test` directory and end with `.2e2.coffee`.
+All E2E tests live in the `app/assets/javascripts/test` directory and end with `.2e2.js`.
 
 ### Test DB
 
@@ -94,7 +97,7 @@ WebdriverIO is a wedriver/selenium abstraction that allows for easy access to DO
 Webdriver is configured with the `wdio.conf.js` file.
 
 
-```coffee
+```js
 button = browser.element("#mybutton")
 button.click()
 button.getText()
