@@ -118,7 +118,21 @@ class Dashboard extends BaseTestPage
 
 All webdriverio calls to elements should make sure that the element is already rendered / available in the DOM by waiting for it. 
 
+## Debugging Tests
 
+There is several things you can do:
+
+- Edit `wdio.conf.js` to enable debugging and verbose output:
+  - Set `debug: true` to enable Node.js debugging for debugging the actual test logic with the node-debugger.
+  - Set `logLevel: 'verbose'` to get detailed information about the Selenium selectors and results. Which buttons were pressed, what values were retrieved and which selector is invalid...
+  - Set `{ jasmineNodeOpts: defaultTimeoutInterval: 1000000 }` to increase the Jasmine timeouts. (Useful for inspecting a side with the Chrome DevTools.
+  - Set `waitforTimeout: 2500000` to increase the timeout for wdio's waitFor* commands.
+
+- You can use `console.log()` in all your tests. The output is visible in the CLI.
+- You can interrupt the test and go into the browser to use the Chrome DevTools by calling `browser.debug();` in your tests.
+- To visually confirm problems try `browser.pause(intervalInMS);` or `browser.saveScreenshot(foo.png);`.
+
+  
 ## CI
 
 All tests are run by our CI on each commit. More details are on [the respective wiki page](CI).
