@@ -2,7 +2,7 @@ Data stores are automatically deployed and started
 
 ### Install the latest version
 ```
-sudo apt-get update && sudo apt-get install standalone-datastore
+sudo apt-get update && sudo apt-get install standalone-datastore-master
 ```
 
 ### Restart a data store
