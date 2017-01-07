@@ -29,3 +29,15 @@ db.getCollection('tasks').find({"_project" : "XYZ", "isActive" : false}).forEach
 
 db.getCollection('tasks').update({"_project" : "XYZ", "isActive" : false}, {"$set" : {"isActive" : true}}, {"multi" : true});
 ```
+
+### Deactivate all annotations that belong to deleted tasks
+```javascript
+db.tasks.find({"isActive" : false}).forEach(function(t){
+    annotation = db.annotations.find({"isActive" : true, "_task": t._id})
+    while (annotation.hasNext()) {
+        anno = annotation.next()
+        print(t._project + " - " + t._id + " - " + anno._id);
+        db.annotations.update({"_id": anno._id}, {"$set" : {"isActive" : false}})
+    }
+})
+```
