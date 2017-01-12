@@ -1,6 +1,6 @@
 Data stores are automatically deployed and started
 
-### Install the latest version
+### Install the latest version (DOES NOT WORK IN GARCHING!)
 ```
 sudo apt-get update && sudo apt-get install standalone-datastore-master
 ```
