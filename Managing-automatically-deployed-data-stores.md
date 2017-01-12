@@ -5,6 +5,10 @@ Data stores are automatically deployed and started
 sudo apt-get update && sudo apt-get install standalone-datastore-master
 ```
 
+### Install a version in garching
+```
+./standalone-datastore_install.sh <version>
+```
 ### Restart a data store
 ```
 sudo systemctl restart standalone-datastore.service
