@@ -3,21 +3,22 @@
 ```javascript
 var checkForHexRegExp = new RegExp("^[0-9a-fA-F]{24}$");
 
-db.getCollection('timeSpans').find({"timestamp" : {"$gte": 1464530400000, "$lte": 1464539400000}}).forEach(function(el){
+db.getCollection('timeSpans').find({"timestamp" : {"$gte": 1483727400000, "$lte": 1483877340000}}).forEach(function(el){
     if(el.annotation && checkForHexRegExp.test(el.annotation)){
         var user = db.users.find({"_id" : el._user})
         var annotation = db.annotations.find({"_id": ObjectId(el.annotation)})
         if(user.hasNext() && annotation.hasNext() && annotation[0].typ == "Task"){
-            print(user[0].email + ", " + el.time)
+            var date = new Date(el.timestamp)
+            print(user[0].email + ", " + el.time + ", " + date)
         }
     }
 })
 ```
 Result
 ```
-marcowerr@gmail.com, 19593
-devrimacay@hotmail.de, 67548
-o_brandt@hotmail.de, 21971
+larsbuxmann@googlemail.com, 809487, Fri Jan 06 2017 20:15:50 GMT+0100 (CET)
+larsbuxmann@googlemail.com, 42663, Fri Jan 06 2017 20:15:08 GMT+0100 (CET)
+bjoern19922@gmail.com, 30109, Fri Jan 06 2017 20:10:44 GMT+0100 (CET)
 ...
 ```
 
