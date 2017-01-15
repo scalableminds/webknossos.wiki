@@ -1,3 +1,5 @@
+This serves as a collection of scripts to foster reusing scripts and the creation of new scripts.
+
 #### Find the logged tracing time in an interval and print as CSV
 
 ```javascript
@@ -39,6 +41,23 @@ db.tasks.find({"isActive" : false}).forEach(function(t){
         anno = annotation.next()
         print(t._project + " - " + t._id + " - " + anno._id);
         db.annotations.update({"_id": anno._id}, {"$set" : {"isActive" : false}})
+    }
+})
+```
+
+### Collect tracing time per annotation and update annotation with this time
+```javascript
+var counter = 0
+db.getCollection('annotations').find({"tracingTime" : {$exists : false}, "manualTracingTimeUpdate": {$exists : false}}).forEach(function(a){
+    var spans = db.timeSpans.aggregate([
+    {"$match": {"annotation": a._id.str}},
+    {"$group": {"_id" : a._id, "total" : {"$sum": "$time"}}}])
+    if(spans.hasNext()){
+        var result = spans.next()
+        db.annotations.update({"_id" : result._id}, {"$set" : {"tracingTime" : result.total, "manualTracingTimeUpdate" : true}})
+        print("Updated: " + counter++)
+    } else {
+        db.annotations.update({"_id" : a._id}, {"$set" : {"manualTracingTimeUpdate" : true}})
     }
 })
 ```
