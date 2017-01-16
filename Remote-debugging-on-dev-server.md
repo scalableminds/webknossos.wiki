@@ -14,4 +14,15 @@ sudo systemctl restart oxalis-{branch}
 Try a different debug port if the server shouldn't restart.
 
 ## Add ssh tunnel to your local machine
-tbd
+```
+ssh username@dev.oxalis.at -L 5005:localhost:5005
+```
+Or (for more convenience) add the following to your `~/.ssh/config` file
+```
+Host oxalis-dev
+	HostName dev.oxalis.at
+	LocalForward 27019 127.0.0.1:27017 # mongo
+	LocalForward 5005 127.0.0.1:5005   # jvm-debug
+	User user
+```
+Then proceed as with local debugging.
