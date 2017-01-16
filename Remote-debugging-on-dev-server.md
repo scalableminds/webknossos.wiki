@@ -29,4 +29,4 @@ and then connect via
 ```
 ssh oxalis-dev
 ```
-Then proceed as with local debugging as usual.
+Then proceed as with local debugging.
