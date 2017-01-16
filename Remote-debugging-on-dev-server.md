@@ -25,4 +25,8 @@ Host oxalis-dev
 	LocalForward 5005 127.0.0.1:5005   # jvm-debug
 	User user
 ```
-Then proceed as with local debugging.
+and then connect via
+```
+ssh oxalis-dev
+```
+Then proceed as with local debugging as usual.
