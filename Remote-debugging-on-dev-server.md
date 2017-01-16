@@ -9,7 +9,7 @@ DAEMON_ARGS="-jvm-debug 5005 -J-Xmx5G -J-Xms1G ..."
 ## Restart server
 ```
 sudo systemctl daemon-reload
-sudo systemctl restart oxalis-master
+sudo systemctl restart oxalis-{branch}
 ```
 Try a different debug port if the server shouldn't restart.
 
