@@ -8,7 +8,7 @@ A successful linting run (no errors) is a strict requirement for our Jenkins ser
   - eslint plugin for the code editor of your choice
     - [SublimeLinter-contrib-eslint](https://github.com/roadhump/SublimeLinter-eslint)
     - [Atom linter-eslint](https://atom.io/packages/linter-eslint)
-    - [IntelliJ eslint](https://plugins.jetbrains.com/idea/plugin/7494-eslint)
+    - [IntelliJ eslint](https://www.jetbrains.com/help/idea/2016.3/eslint.html)
     - [Others](http://eslint.org/docs/user-guide/integrations)
   - eslint-nibble (optional)
 
