@@ -13,5 +13,6 @@
 ### Helpers
 - [Mongo scripts](Mongo-Scripts)
 
-### Testing
+### Code Quality
 - [[Testing]]
+- [[Linting]]
