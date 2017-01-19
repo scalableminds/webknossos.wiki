@@ -15,4 +15,4 @@
 
 ### Code Quality
 - [[Testing]]
-- [[Linting]]
+- [[Javascript linting]]
