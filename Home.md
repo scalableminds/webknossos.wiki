@@ -16,3 +16,4 @@
 ### Code Quality
 - [[Testing]]
 - [[Javascript linting]]
+- [[Flow]]
