@@ -1,5 +1,3 @@
-# Flow
-
 Flow is a static typechecker for JavaScript, which can catch a lot of common bugs before the code is run. It relies on type annotations, but can also infer a lot of type information, which reduces verbosity.
 
 ## How to run Flow
@@ -77,3 +75,7 @@ class SomeClass {
 
 ## Documentation
 For a very good overview about Flow, have a look at the [documentation](https://flowtype.org/docs/getting-started.html#_). Also check out the [live editor](https://flowtype.org/try/) with immediate flow checks.
+
+## Flow coverage
+
+If you want to get a detailed report about the current flow coverage you can run `npm run flow-coverage`. This will output a report on the command line as well as a html file in a folder called `flow-coverage`.
