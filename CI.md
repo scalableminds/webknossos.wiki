@@ -1,6 +1,6 @@
-# Continous Integration (CI)
+# Continuous Integration (CI)
 
-The goal is to automate testing and deployment via Continous Integration :rocket:. This page is supposed to document the current state.
+The goal is to automate testing and deployment via Continuous Integration :rocket:. This page is supposed to document the current state.
 
 ## Overview
 
