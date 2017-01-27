@@ -3,6 +3,7 @@
 
 ### Infrastructure
 
+- [Production setup](Production-setup)
 - [Continious Integration](CI)
 - Deployment
   - [Review](Deployment-Review)
