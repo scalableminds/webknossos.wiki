@@ -1,3 +1,4 @@
+# DEPRECATED
 ## High-level guide
 * Buy a server (and wait for it to be delivered)
 * Setup RAID, partitions and hostname (in rescue system)
