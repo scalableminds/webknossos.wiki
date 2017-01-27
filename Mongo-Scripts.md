@@ -18,9 +18,9 @@ db.getCollection('timeSpans').find({"timestamp" : {"$gte": 1483727400000, "$lte"
 ```
 Result
 ```
-larsbuxmann@googlemail.com, 809487, Fri Jan 06 2017 20:15:50 GMT+0100 (CET)
-larsbuxmann@googlemail.com, 42663, Fri Jan 06 2017 20:15:08 GMT+0100 (CET)
-bjoern19922@gmail.com, 30109, Fri Jan 06 2017 20:10:44 GMT+0100 (CET)
+<...>@googlemail.com, 809487, Fri Jan 06 2017 20:15:50 GMT+0100 (CET)
+<...>@googlemail.com, 42663, Fri Jan 06 2017 20:15:08 GMT+0100 (CET)
+<...>@gmail.com, 30109, Fri Jan 06 2017 20:10:44 GMT+0100 (CET)
 ...
 ```
 
