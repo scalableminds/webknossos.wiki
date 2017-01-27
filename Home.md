@@ -10,6 +10,7 @@
   - [New Instance](Deployment-New-Instance)
   - [Oxalis One Info](Oxalis-One-Info)
   - [Data stores](Managing-automatically-deployed-data-stores)
+- [Remote debugging and profiling on remote servers](Remote-debugging---profiling-on-remote-servers)
 
 ### Helpers
 - [Mongo scripts](Mongo-Scripts)
