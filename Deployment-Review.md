@@ -1,3 +1,4 @@
+# DEPRECATED
 #Review Deployment Manual for Production
 
 ## server
