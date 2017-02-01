@@ -2,7 +2,6 @@
 - [[NML-Specification]]
 
 ### Infrastructure
-
 - [Production setup](Production-setup)
 - [Continious Integration](CI)
 - Deployment
@@ -11,6 +10,7 @@
   - [Oxalis One Info](Oxalis-One-Info)
   - [Data stores](Managing-automatically-deployed-data-stores)
 - [Remote debugging and profiling on remote servers](Remote-debugging---profiling-on-remote-servers)
+- [Disabling basic access authentication on dev](Disabling-basic-access-authentication-on-dev)
 
 ### Helpers
 - [Mongo scripts](Mongo-Scripts)
