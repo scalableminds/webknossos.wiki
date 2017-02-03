@@ -25,7 +25,7 @@ Such declarations can look like this:
 
 ```js
 import SomeClass from '...'
-import type SomeType from '...';
+import type { SomeType } from '...';
 
 export type Vector = [number, number, number];
 
