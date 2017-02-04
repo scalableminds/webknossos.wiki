@@ -4,9 +4,9 @@ The goal is to automate testing and deployment via Continuous Integration :rocke
 
 ## Overview
 
-### Building & Testing
+### Builds & [Tests](Testing)
 * git commit
-* [jenkins](https://jenkins.scm.io) builds docker-images and deb-packages. It tests the images and pushes to [docker-hub](https://hub.docker.com/u/scalableminds) :whale:
+* [jenkins](https://github.com/scalableminds/webknossos/blob/master/Jenkinsfile) [builds](https://jenkins.scm.io) docker-images and deb-packages. It [tests](Testing) the images and pushes to [docker-hub](https://hub.docker.com/u/scalableminds) :whale:
 
 ### Deployment Old
 * [Slack (`hubot salt ...`)](https://github.com/scalableminds/hubot/blob/slack/scripts/salt.coffee)
