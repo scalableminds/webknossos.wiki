@@ -1,5 +1,7 @@
-# Docker Development
+## Installation
+See requirements in [README](https://github.com/scalableminds/webknossos#docker).
 
+## Development Setup
 :rocket: `docker-compose up dev` :whale:
 
 This exposes:
