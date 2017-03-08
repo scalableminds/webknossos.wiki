@@ -1,3 +1,6 @@
+## WebGL Insight for Chrome
+https://github.com/3Dparallax/insight
+
 ## WebGL Inspector
 #### Installation
 - [Chrome Web Store](https://chrome.google.com/webstore/detail/webgl-inspector/ogkcjmbhnfmlnielkjhedpcjomeaghda/related?hl=en)
