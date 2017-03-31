@@ -7,7 +7,7 @@
 - Deployment
   - [Review](Deployment-Review)
   - [New Instance](Deployment-New-Instance)
-  - [Oxalis One Info](Oxalis-One-Info)
+  - [Oxalis One](Oxalis-One)
   - [Data stores](Managing-automatically-deployed-data-stores)
 - [Remote debugging and profiling on remote servers](Remote-debugging---profiling-on-remote-servers)
 - [Disabling basic access authentication on dev](Disabling-basic-access-authentication-on-dev)
