@@ -1,4 +1,9 @@
-#### DB Backup location
+### Install new version
+```
+install_oxalis <version>
+```
+
+### DB Backup location
 The different service database dumps get stored on the server at ```/srv/database/backup-*```
 
 ### Manually restart
