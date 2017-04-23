@@ -1,4 +1,6 @@
 ### Install new version
+SSH to oxalis.at
+
 ```
 install_oxalis <version>
 ```
