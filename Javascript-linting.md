@@ -18,7 +18,7 @@ Ideally you installed the eslint plugin for your code editor and fix all linting
 
 If you want to do a complete linting run (e.g., before committing), simply issue the command:
 
-`npm run lint`
+`yarn lint`
 
 If there are lots of linting errors and you want to fix them by category, the eslint-nibble tool works very well:
 
