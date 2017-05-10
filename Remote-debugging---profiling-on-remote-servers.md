@@ -1,4 +1,4 @@
-# Remote denbugging
+# Remote debugging
 This will enable remote debugging on a dev server. Keep in mind that this is only valid for one deploy. Once another commit gets pushed all config files will be overwritten.
 
 ## Add JVM flag
