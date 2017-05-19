@@ -5,6 +5,7 @@
 - [Production setup](Production-setup)
 - [Continuous Integration](CI)
 - Deployment
+  - [Dev Server](Dev-Server)
   - [Review](Deployment-Review)
   - [New Instance](Deployment-New-Instance)
   - [Oxalis One](Oxalis-One)
