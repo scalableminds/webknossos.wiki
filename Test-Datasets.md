@@ -9,5 +9,5 @@
 * Create `test` project
 * Create tasks in bulk:
 ```
-2012-09-28_ex145_07x2,591d60a201000027004c75ea,test,1,5120,3584,1728,2,0,0,1,Connectomics department,0,0,0,8120,5584,2728,test
+2012-09-28_ex145_07x2,591d60a201000027004c75ea,test,1,5120,3584,1728,2,0,0,200,Connectomics department,0,0,0,8120,5584,2728,test
 ```
