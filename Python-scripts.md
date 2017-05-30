@@ -1,7 +1,7 @@
 # Recover user tracing time from timespans and annotation updates
 Configure `start` and `end` time stamps (in milliseconds) and provide `users`, `annotations`, `timeSpans` and `annotationUpdates` collections in JSON format.
 
-```
+```python
 import json
 import datetime
 import re
