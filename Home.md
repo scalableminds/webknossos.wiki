@@ -15,6 +15,7 @@
 
 ### Helpers
 - [Mongo scripts](Mongo-Scripts)
+- [Python scripts](Mongo-Scripts)
 
 ### Testing
 - [[Testing]]
