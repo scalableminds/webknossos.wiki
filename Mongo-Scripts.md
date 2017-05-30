@@ -61,3 +61,29 @@ db.getCollection('annotations').find({"tracingTime" : {$exists : false}, "manual
     }
 })
 ```
+
+### Rename a set of trees
+```javascript
+function zeroPad(num, zeros) {
+  var paddedNum = num.toString();
+  while (paddedNum.length < zeros) {
+    paddedNum = "0" + paddedNum;
+  }
+  return paddedNum;
+}
+
+db.getCollection('annotations').find({"_task": {"$exists": true}, "_content.contentType": "skeletonTracing"}).forEach(function(an){
+   var userQ = db.users.find({"_id" : an._user})
+   if(userQ.hasNext()){
+     var user = userQ.next()
+     var user_name = user["firstName"] + "_" + user["lastName"]
+     var treesQ = db.trees.find({"_tracing" : ObjectId(an._content._id), "name": {"$regex": "^Tree[0-9]+$"}})
+     while(treesQ.hasNext()){
+         tree = treesQ.next()
+         treeNum = zeroPad(parseInt(tree["name"].substring(4)), 2)
+         name = "task_" + an._task.valueOf() + "_" + user_name + "_" + treeNum
+         db.trees.update({"_id" : tree._id}, {"$set": {"name": name}})
+     }
+   }
+ })
+```
