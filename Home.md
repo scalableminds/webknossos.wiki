@@ -1,0 +1,1 @@
+Moved to https://github.com/scalableminds/webknossos-wiki/wiki (private)
