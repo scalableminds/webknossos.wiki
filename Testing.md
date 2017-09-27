@@ -67,7 +67,35 @@ describe("Unit", function() {
 ```
 ## End-to-End (E2E) tests
 
-All E2E tests live in the `app/assets/javascripts/test` directory and end with `.2e2.js`.
+All E2E tests live in the `app/assets/javascripts/test` directory and end with `.e2e.js`.
+These tests are executed against a running server with a testing database.
+E2E tests may use ava's snapshot testing functionality, which has an interface similar to `snapshot(key, value)`.
+If no `value` was saved for a `key`, the given `value` is saved.
+Otherwise, the given `value` is compared to the saved `value` and the test passes if the values are equal.
+
+For example, the test/enzyme folder contains tests which render react components including data from the server, while using snapshots.
+
+### Run E2E Tests
+
+`docker-compose up e2e-tests`
+
+### Handling failed snapshot tests
+
+Check the diff which ava shows. The snapshot change is likely due to code change which may be either right or wrong. If it is wrong, fix the corresponding code. Otherwise, update the snapshots by removing them (`yarn remove-snapshots`) and rerunning the e2e tests.
+
+### Troubleshooting
+
+#### The tests fail.
+
+Ensure that ...
+- ... you have not another server and/or mongo instance running.
+- ... dependencies are installed (`yarn install`) and the JS files are transpiled (`yarn test-prepare-watch`).
+- ... that docker is executed with the necessary rights (sudo might be necessary)
+
+#### Docker messed up the file permissions
+
+`sudo chown -R $(whoami) webknossosRepository`
+
 
 ### Test DB
 
