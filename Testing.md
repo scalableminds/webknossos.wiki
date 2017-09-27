@@ -3,9 +3,9 @@
 webKnossos support both unit tests and integration/end-to-end (E2E) tests.
 
 ## Requirements
-- Google Chrome with webdriver support (v45+)
+- Google Chrome
 - node v0.12+
-- java for Selenium
+- A running wK installation
 
 ## Running Tests
 ```bash
@@ -17,54 +17,22 @@ E2E can also be run on directly, as long as a wK instance is running in backgrou
 ```
 npm run test-e2e  # For E2E tests
 ```
-## Jasmine
+## Ava
 
-Both unit/E2E tests are run using the [Jasmine](http://jasmine.github.io/2.3/introduction.html) test runner and are written in ES6. 
+Both unit tests and E2E tests are run using the [Ava](https://github.com/avajs/ava) test runner and are written in ES6. 
 
 ```js
-describe("A suite", function() {
-  it("contains spec with an expectation", function() {
-    expect(true).toBe(true);
-  });
+import test from 'ava';
+
+test(t => {
+	t.deepEqual([1, 2], [1, 2]);
 });
 ```
 
 ## Unit Tests
 
-All unit tests live in the `app/assets/javascripts/test` directory and end with `.spec.js`. They are run by `jasmine-node` inside the node environment.
+All unit tests live in the `app/assets/javascripts/test` directory and end with `.spec.js`. 
 
-Here's is a commented unit test skeleton:
-
-```js
-// mock-require is used to mock require modules
-import mockRequire from "mock-require";
-// sinon is used for function mocks
-import sinon from "sinon";
-// run-async is a helper to run code (e.g. assertions) asynchronously
-import runAsync from "../../helpers/run-async";
-
-mockRequire("../../../some/unit/dependency", {
-  // Construct mock to be passed to the unit under test...
-});
-
-import Unit from "../../../unit/under/test";
-
-describe("Unit", function() {
-
-  it("should call x.foo() asynchronously", function(done) {
-
-    const x = {foo : sinon.stub()};
-    Unit.bar(x);
-
-    runAsync([
-      => {
-        expect(x.foo.called).toBe(true);
-        done();
-      }
-    ]);
-  })
-})
-```
 ## End-to-End (E2E) tests
 
 All E2E tests live in the `app/assets/javascripts/test` directory and end with `.e2e.js`.
@@ -77,7 +45,7 @@ For example, the test/enzyme folder contains tests which render react components
 
 ### Run E2E Tests
 
-`docker-compose up e2e-tests`
+`docker-compose up e2e-tests` or `sbt test`.
 
 ### Handling failed snapshot tests
 
@@ -91,6 +59,7 @@ Ensure that ...
 - ... you have not another server and/or mongo instance running.
 - ... dependencies are installed (`yarn install`) and the JS files are transpiled (`yarn test-prepare-watch`).
 - ... that docker is executed with the necessary rights (sudo might be necessary)
+- ... that the testing DB is up-to-date. Did your PR introduce a new evolution? Apply it manually to the testing DB and export the DB using `tools/import_export/export.sh webknossos-testing test/db/`.
 
 #### Docker messed up the file permissions
 
@@ -113,66 +82,8 @@ tools/import_export/import.sh play-oxalis testdb
 # Do appropriate changes to the db...
 
 # Export play-oxalis, overwriting the existing testdb dump
-tools/import_export/export.sh play-oxalis testdb
+tools/import_export/export.sh play-oxalis test/db/
 ```
-
-### WebdriverIO
-
-[Link to API](http://webdriver.io/api.html). 
-
-WebdriverIO is a wedriver/selenium abstraction that allows for easy access to DOM elements. See `Helpers` section below for advice. Running webdriverio test for the first time should download the `selenium_standalone_server.jar`that is need to actually control any browser.
-
-Webdriver is configured with the `wdio.conf.js` file. Almost all WebdriverIO's command are async and can be chained together nicely
-
-
-```js
-browser
-  .click("#mybutton")
-  .getText("#mybutton")
-  .then(function(text) {
-    console.log(text);
-  });
-```
-
-### Helpers
-
-[PageObject Pattern](http://webdriver.io/guide/testrunner/pageobjects.html)
-
-All major wK pages (e.g. Dashboard, Users List, etc) should be wrapped in Page Class that has convenience methods for navigating to the page and access certain buttons / DOM elements.
-
-```js
-class Dashboard {
-
-
-  get() {
-    browser.url("/dashboard");
-  }
-
-  clickButton() {
-     return browser
-       .waitForExists("#mybutton")
-       .click("#mybutton");
-  }
-}
-```
-
-All webdriverio calls to elements should make sure that the element is already rendered / available in the DOM by waiting for it. 
-
-## Debugging Tests
-
-There is several things you can do:
-
-- Edit `wdio.conf.js` to enable debugging and verbose output:
-  - Set `debug: true` to enable Node.js debugging for debugging the actual test logic with the node-debugger.
-  - Set `logLevel: 'verbose'` to get detailed information about the Selenium selectors and results. Which buttons were pressed, what values were retrieved and which selector is invalid...
-  - Set `{ jasmineNodeOpts: defaultTimeoutInterval: 1000000 }` to increase the Jasmine timeouts. (Useful for inspecting a side with the Chrome DevTools.
-  - Set `waitforTimeout: 2500000` to increase the timeout for wdio's waitFor* commands.
-
-- You can use `console.log()` in all your tests. The output is visible in the CLI.
-- You can interrupt the test and go into the browser to use the Chrome DevTools by calling `browser.debug();` in your tests.
-- To visually confirm problems try `browser.pause(intervalInMS);` or `browser.saveScreenshot(foo.png);`.
-- [Read the WebriverIO Debug Page](http://webdriver.io/guide/testrunner/debugging.html)
-- Ask on the [WebdriverIO gitter](https://gitter.im/webdriverio/webdriverio).
   
 ## CI
 
