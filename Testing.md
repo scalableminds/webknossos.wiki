@@ -9,13 +9,13 @@ webKnossos support both unit tests and integration/end-to-end (E2E) tests.
 
 ## Running Tests
 ```bash
-npm test  # For frontend unit tests
+yarn test  # For frontend unit tests
 sbt test  # For E2E tests only (using a dedicated test DB)
 ```
 
 E2E can also be run on directly, as long as a wK instance is running in background
 ```
-npm run test-e2e  # For E2E tests
+yarn test-e2e  # For E2E tests
 ```
 ## Ava
 
