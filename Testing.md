@@ -45,7 +45,11 @@ For example, the test/enzyme folder contains tests which render react components
 
 ### Run E2E Tests
 
-`docker-compose up e2e-tests` or `sbt test`.
+Run `docker-compose up e2e-tests` 
+
+Alternatively:
+1. Switch the default mongo DB in `conf/application.conf` from `play-oxalis` to `webknossos-testing`
+2. Run `sbt test`.
 
 ### Handling failed snapshot tests
 
@@ -65,6 +69,12 @@ Ensure that ...
 
 `sudo chown -R $(whoami) webknossosRepository`
 
+### Replacing / Creating New Snapshots
+Whenever there are no snapshot files present, the E2E will generate new snapshots on the first run.
+
+1. Delete the existing the snapshots `yarn remove-snapshots``
+2. Run the E2E tests once. (see instructions above)  
+3. Commit new snapshots.
 
 ### Test DB
 
