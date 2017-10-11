@@ -94,7 +94,3 @@ tools/import_export/import.sh play-oxalis testdb
 # Export play-oxalis, overwriting the existing testdb dump
 tools/import_export/export.sh play-oxalis test/db/
 ```
-  
-## CI
-
-All tests are run by our CI on each commit. More details are on [the respective wiki page](CI).
