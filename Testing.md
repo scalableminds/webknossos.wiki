@@ -72,7 +72,7 @@ Ensure that ...
 ### Replacing / Creating New Snapshots
 Whenever there are no snapshot files present, the E2E will generate new snapshots on the first run.
 
-1. Delete the existing the snapshots `yarn remove-snapshots``
+1. Delete the existing the snapshots `yarn remove-snapshots`
 2. Run the E2E tests once. (see instructions above)  
 3. Commit new snapshots.
 
