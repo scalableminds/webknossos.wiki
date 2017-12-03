@@ -9,7 +9,7 @@ We recommend deploying webKnossos with [Docker](https://www.docker.com/). On our
 * Create `binaryData` and `tracingData` that is owned and writable by (uid=1000 gid=1000)
 * Deploy a [mongoDB](https://www.mongodb.com/) server (for serious deployments we recommend a replica set)
 * Create a configuration file (see below for an example)
-* Create a docker container that mounts the necessary volumes (i.e., `binaryData`, `tracingData`, configuration) and runs `bin/oxalis -J-Xmx20G -J-Xms1G -Dlogger.file=conf/application-logger.xml -Dconfig.file=conf/deployment.conf -Djava.io.tmpdir=disk`
+* Create a docker container that mounts the necessary volumes (i.e., `binaryData`, `tracingData`, configuration) and runs `bin/oxalis -J-Xmx20G -J-Xms1G -Dlogger.file=conf/application-logger.xml -Dconfig.file=conf/deployment.conf -Djava.io.tmpdir=disk` as user `1000:1000`
 
 ## deployment.conf
 ```
