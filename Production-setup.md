@@ -1,4 +1,3 @@
-# WIP
 Setting up webKnossos requires knowledge about creating and maintaining server infrastructure. This is a high-level guide. Please contact us to discuss specific issues.
 
 We recommend deploying webKnossos with [Docker](https://www.docker.com/). On our systems we run webKnossos on a [Kubernetes](https://kubernetes.io/) cluster.
