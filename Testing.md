@@ -87,7 +87,7 @@ In order to change the test db, perform the following steps:
 tools/dropDB.sh
 
 # Import the testdb into play-oxalis
-tools/import_export/import.sh play-oxalis testdb
+tools/import_export/import.sh play-oxalis test/db/
 
 # Do appropriate changes to the db...
 
