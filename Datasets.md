@@ -4,7 +4,7 @@
 * KNOSSOS cubes. Dataset of 128x128x128 cubes.
 
 ### Image formats
-* Grayscale data (`uint8`)
+* Grayscale data (`uint8`), also referred to as `color` data
 * RGB data (24 Bit)
 * Segmentation data (8 Bit, 16 Bit, 32 Bit)
 * Multi-channel data (multiple 8 Bit)
@@ -98,4 +98,5 @@ File-system import:
 KNOSSOS datasets can be reused in webKnossos with slight modifications:
 
 * The folders of the magnification steps have a different naming scheme: `mag1` -> `1`, `mag2` -> `2`
-* webKnossos compatible metadata needs to be created (i.e., `datasource-properties.json`). `knossos.conf` or `settings.conf` can not be used.
+* webKnossos compatible metadata needs to be created (i.e., `datasource-properties.json`). `knossos.conf` can not be used directly.
+* Make sure to put each dataset layer into its own directory structure (e.g., `color`, `segmentation`)
