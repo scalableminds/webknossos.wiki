@@ -97,7 +97,8 @@ File-system import:
 ## Comparison to KNOSSOS
 KNOSSOS datasets can be reused in webKnossos with slight modifications:
 
-* The folders of the magnification steps have a different naming scheme: `mag1` → `1`, `mag2` → `2`
+* The folders of the magnification steps have a different naming scheme:  
+  `mag1` → `1`, `mag2` → `2`
 * webKnossos compatible metadata needs to be created (i.e., `datasource-properties.json`). `knossos.conf` can not be used directly.
 * Make sure to put each dataset layer into its own directory structure (e.g., `color`, `segmentation`)
 * Compressed KNOSSOS cubes are not supported. Please convert to WKW for compression support.
