@@ -1,7 +1,5 @@
-### Datasets
+### Data Formats
 - [[Datasets]]
-
-### NML Specifications
 - [[NML-Specification]]
 
 ### Infrastructure
