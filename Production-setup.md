@@ -2,84 +2,105 @@ Setting up webKnossos requires knowledge about creating and maintaining server i
 
 We recommend deploying webKnossos with [Docker](https://www.docker.com/). On our systems we run webKnossos on a [Kubernetes](https://kubernetes.io/) cluster.
 
-* Install latest Docker engine and [Docker compose](https://docs.docker.com/compose/)
+### Installation
+* Install latest [Docker engine](https://www.docker.com/community-edition) and [Docker compose](https://docs.docker.com/compose/)
 * Get a (sub)domain to run webKnossos on
 * Get a [SSL certificate](https://letsencrypt.org/) for the (sub)domain
-* Create `binaryData` and `tracingData` that is owned and writable by (uid=1000 gid=1000)
-* Deploy a [mongoDB](https://www.mongodb.com/) server (for serious deployments we recommend a replica set)
+* Create `binaryData` that is owned and writable by (uid=1000 gid=1000)
+* Deploy a [PostgreSQL](https://www.postgresql.org/) instance
+* Deploy a [FossilDB](https://github.com/scalableminds/fossildb) instance
 * Create a configuration file (see below for an example)
-* Create a docker container that mounts the necessary volumes (i.e., `binaryData`, `tracingData`, configuration) and runs `bin/oxalis -J-Xmx20G -J-Xms1G -Dlogger.file=conf/application-logger.xml -Dconfig.file=conf/deployment.conf -Djava.io.tmpdir=disk` as user `1000:1000`
+* Create a docker container
+  * Mounting the necessary volumes (i.e., `binaryData`, `tracingData`, `deployment.conf`)
+  * Run the webKnossos command (see below for an example)
+  * Run as user `1000:1000` (if you use a different user, make sure that `binaryData` is writable)
+  * Exposes port 9000
+* Deploy a reverse proxy that points to port 9000
 
-## deployment.conf
+### Setup
+* webKnossos automatically creates the schema in PostgreSQL
+* Create an organization (append a row directly in PostgreSQL)
+* Create dataset folder for your organisation (i.e., `binaryData/<organisation>`)
+* Don't forget to create a backup cronjob for your FossilDB and PostgreSQL instances
+
+## Run command
+```bash
+bin/oxalis \
+  -J-Xmx10G -J-Xms1G \
+  -Dlogger.file=conf/application-logger.xml \
+  -Dconfig.file=conf/deployment.conf \
+  -Djava.io.tmpdir=disk
+```
+
+## `deployment.conf`
 ```
 include "application.conf"
 http {
-  uri="https://TODO"
-  address="0.0.0.0"
-  port=9000
-}
-mongodb {
-  uri="mongodb://TODO"
-  evolution {
-    enabled=false
-    applyProdEvolutions=false
-    applyDownEvolutions=false
-  }
-}
-application {
-  insertInitialData=false
-  secret="TODO"
-  authentication {
-    dataStoreToken=TODO
-    enableDevAutoLogin=false
-    enableDevAutoVerify=false
-    enableDevAutoAdmin=false
-  }
-}
-airbrake {
-  enabled=false
-  environment="TODO"
-  ssl=false
-  endpoint="api.airbrake.io/notifier_api/v2/notices"
-  apiKey="TODO"
-  projectKey="TODO"
-  projectID="TODO"
+  uri = "https://TODO"
+  address = "0.0.0.0"
+  port = 9000
 }
 
 datastore {
   enabled = true
-  key="TODO"
-  name="localhost"
-  debugMode=false
+  name = "localhost"
+  debugMode = false
   oxalis{
-    uri="localhost:"${http.port}
-    secured=false
+    uri = "localhost:"${http.port}
+    secured = false
+  }
+  fossildb.address = "TODO"
+}
+actor {
+  defaultTimeout = 5
+}
+application {
+  authentication {
+    enableDevAutoAdmin = false
+    enableDevAutoLogin = false
+    enableDevAutoVerify = true
+  }
+  insertInitialData = false
+  secret = "TODO: Random key"
+}
+braingames {
+  binary {
+    cacheMaxSize = 40
   }
 }
-
-oxalis.annotation.storageFolder="data/nmls"
-braingames.binary{
-  baseFolder="binaryData"
-  cacheMaxSize=40
-  loadTimeout=10
-  saveTimeout=10
+braintracing {
+  newuserlist = "TODO: Email address"
 }
-
-mail{
-  enabled=true
-  smtp{
-    host="TODO"
-    port=587
-    tls=true
-    auth=true
-    user="TODO"
-    pass=TODO
-  }
+datastore {
+  key = "TODO: Random key"
 }
-
 google {
-  analytics.trackingID="TODO"
+  analytics {
+    trackingID = "TODO: UA-XXXXXXXX-X"
+  }
 }
+mail {
+  enabled = true
+  smtp {
+    auth = true
+    host = "TODO"
+    pass = "TODO"
+    port = 587
+    tls = true
+    user = "TODO"
+  }
+}
+```
 
-actor.defaultTimeout=5
+## PostgreSQL configuration
+For SSD servers with ≥32 GB RAM and ≥4 Cores
+
+```
+checkpoint_completion_target=0.9
+effective_cache_size=32GB
+maintenance_work_mem=8GB
+max_parallel_workers_per_gather=4
+random_page_cost=1
+shared_buffers=16GB
+work_mem=2GB
 ```
