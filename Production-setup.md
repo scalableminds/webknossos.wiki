@@ -21,6 +21,9 @@ We recommend deploying webKnossos with [Docker](https://www.docker.com/). On our
 * webKnossos automatically creates the schema in PostgreSQL
 * Create an organization (append a row directly in PostgreSQL)
 * Create dataset folder for your organisation (i.e., `binaryData/<organisation>`)
+* Register your first user. Activate and set as admin directly in PostgreSQL
+* Create your other users
+* [Upload datasets](Datasets)
 * Don't forget to create a backup cronjob for your FossilDB and PostgreSQL instances
 
 ## Run command
