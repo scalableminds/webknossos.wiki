@@ -8,42 +8,7 @@ If you wish to stop the flow server you can call `flow stop`.
 
 ## How to add type annotations
 
-### Weak type checking
-
-Since webknossos' JavaScript base was started without any type annotations, we have to incrementally add annotations to the code. The easiest way to make flow check a file is to add a special header to it:
-
-```js
-/**
- * file_name.js
- * @flow weak
- */
-```
-
-Afterwards, flow will weakly typecheck this file. This means that it only complains if it is pretty certain about a type error. If it can't infer type information, it will assume `any` as a type which allows practically everything.
-However, it will complain for example about writing and reading instance variables of a class, if these were not declared.
-Such declarations can look like this:
-
-```js
-import SomeClass from '...'
-import type { SomeType } from '...';
-
-export type Vector = [number, number, number];
-
-class ClassName {
-  aString: string;
-  aNumber: number;
-  aBoolean: boolean;
-  aSomeType: SomeType;
-  aParameterlessFunctionWhichReturnsAString: () => string;
-  aVector: Vector:
-  aSomeClassInstance: SomeClass;
-}
-```
-
 ### Strong type checking
-
-If a file is already weakly typechecked, we can make the typechecking strong by omitting the `weak` keyword in the header like this:
-
 ```js
 /**
  * file_name.js
