@@ -1,7 +1,7 @@
 ## Supported dataset formats
 ### Container formats
 * [webknossos-wrap (WKW)](https://github.com/scalableminds/webknossos-wrap). Optimized format for large datasets of 3D voxel imagery. Supports compression, efficient cutouts, multi-channel and several base datatypes (e.g., `uint8`, `uint16`).
-* KNOSSOS cubes. Dataset of 128x128x128 cubes.
+* [KNOSSOS cubes](https://knossostool.org/). Dataset of 128x128x128 cubes.
 
 ### Image formats
 * Grayscale data (`uint8`), also referred to as `color` data
