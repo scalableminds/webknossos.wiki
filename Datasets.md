@@ -49,13 +49,44 @@ Sample `datasource-properties.json`:
       "height" : 1024,
       "depth" : 1024
     },
-    "wkwResolutions" : [ {
-      "resolution" : 1,
-      "cubeLength" : 1024
-    }, {
-      "resolution" : 2,
-      "cubeLength" : 1024
-    } ],
+    "wkwResolutions" : [
+        {
+          "resolution": 1,
+          "cubeLength": 1024
+        },
+        {
+          "resolution": [
+            2,
+            2,
+            1
+          ],
+          "cubeLength": 1024
+        },
+        {
+          "resolution": [
+            4,
+            4,
+            1
+          ],
+          "cubeLength": 1024
+        },
+        {
+          "resolution": [
+            8,
+            8,
+            1
+          ],
+          "cubeLength": 1024
+        },
+        {
+          "resolution": [
+            16,
+            16,
+            2
+          ],
+          "cubeLength": 1024
+        },
+      ],
     "elementClass" : "uint8",
     "dataFormat" : "wkw"
   }, {
@@ -70,7 +101,11 @@ Sample `datasource-properties.json`:
       "resolution" : 1,
       "cubeLength" : 1024
     }, {
-      "resolution" : 2,
+      "resolution" : [
+        2,
+        2,
+        1
+      ],
       "cubeLength" : 1024
     } ],
     "elementClass" : "uint32",
@@ -82,6 +117,8 @@ Sample `datasource-properties.json`:
 }
 ```
 
+Note that the `resolutions` attribute within the elements of `wkwResolutions` can be an array of length 3. The three components within such a resolution denote the scaling factor for x, y and z. At the moment, WebKnossos guarantees correct rendering of data with non-uniform resolution factors only if the z-component between two resolutions changes by a factor of 1 or 2.
+
 ## Import datasets
 Use the upload function in webKnossos:
 * Recommended only for smaller datasets (max. 1 GB)
@@ -89,7 +126,7 @@ Use the upload function in webKnossos:
 
 File-system import:
 * Place the dataset at `<webKnossos directory>/binaryData/<Organization name>/<Dataset name>`
-* Wait for webKnossos to detect the dataset (up to 10min)
+* Wait for webKnossos to detect the dataset (up to 10min) or use the refresh button on the dashboard
 * Go to the dataset view on the dashboard
 * Click `Import` for your new dataset
 * Review, correct and approve the dataset metadata. Usually, `scale` and `largestSegmentId` needs to be set manually.
