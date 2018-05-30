@@ -20,4 +20,4 @@ Overall time: 16s
 * Data fetching and rendering: 3.5s
 
 Chrome Perfomance Tab Screenshot:
-![](../files/performance.png)
+![](https://github.com/scalableminds/webknossos/wiki/files/performance.png)
