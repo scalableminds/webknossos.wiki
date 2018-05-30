@@ -19,5 +19,8 @@
 ### Dev Tools
 - [[WebGL Dev Tools]]
 
+### Past Performance Measurements
+- [[Tracing View Page Load Performance]]
+
 Other pages moved to https://github.com/scalableminds/webknossos-wiki/wiki (private)
 
