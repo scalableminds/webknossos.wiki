@@ -18,6 +18,8 @@
 
 ### Dev Tools
 - [[WebGL Dev Tools]]
+- [[Set up a standalone datastore locally]]
+- [[Fix compilation errors after merging schema changes]]
 
 ### Past Performance Measurements
 - [[Tracing View Page Load Performance]]
