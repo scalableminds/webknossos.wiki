@@ -1,6 +1,6 @@
 # Testing
 
-webKnossos support both unit tests and integration/end-to-end (E2E) tests.
+webKnossos supports unit tests, integration/end-to-end (E2E) tests, and screenshot tests.
 
 ## Requirements
 - Google Chrome
@@ -94,3 +94,19 @@ tools/import_export/import.sh play-oxalis test/db/
 # Export play-oxalis, overwriting the existing testdb dump
 tools/import_export/export.sh play-oxalis test/db/
 ```
+## Screenshot tests
+
+We're running screenshot tests using puppeteer (headless chrome), which allows us to do pixel perfect comparison tests of our rendering output.
+All screenshot tests live in the `app/assets/javascripts/test` directory and end with `.screenshot.js`.
+
+### Run screenshot tests
+
+Run `docker-compose up screenshot-tests`.
+
+This will use the instance at `master.webknossos.xyz` by default. A specific other instance can be used by specifying the url as follows: `URL=puppeteertracingview.webknossos.xyz docker-compose up screenshot-tests`.
+
+To renew the screenshots, simply delete them, they are then newly created when running the tests for the next time.
+
+### Handling failed screenshot tests
+
+Whenever a screenshot test fails, a diff screenshot as well es the new screenshot are saved to disk, to allow for visual inspection. See the command line output for the directory.
