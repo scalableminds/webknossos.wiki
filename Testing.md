@@ -104,7 +104,7 @@ All screenshot tests live in the `app/assets/javascripts/test` directory and end
 Run `docker-compose up screenshot-tests`.
 
 The tests are run against a live instance (local or deployed), and for authentication purposes they assume that an `X-Auth-Token` of `secretScmBoyToken` is present in the database and valid (this is automatically inserted for our dev instances).
-The tests will use the instance at `master.webknossos.xyz` by default. A specific other instance can be used by specifying the url as follows: `URL=puppeteertracingview.webknossos.xyz docker-compose up screenshot-tests`.
+The tests will use the instance at `master.webknossos.xyz` by default. A specific other instance can be used by specifying the url as follows: `URL=yourdeployedbranch.webknossos.xyz docker-compose up screenshot-tests`.
 
 To renew the screenshots, simply delete them, they are then newly created when running the tests for the next time.
 
