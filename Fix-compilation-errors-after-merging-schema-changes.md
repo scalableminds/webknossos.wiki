@@ -11,3 +11,8 @@ After merging changes to the sql schema into your branch, some manual steps are 
 
 ## (2) Update the Slick access code
  - run `rm target/scala-2.11/src_managed/schema/com/scalableminds/webknossos/schema/Tables.scala` so that the scala compiler subsequently recreates it from the now up-to-date schema in your db
+
+
+## Still trouble?
+
+If the above steps didn't help. Try to run `docker-compose down` and repeat the above steps.
