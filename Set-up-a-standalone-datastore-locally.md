@@ -5,7 +5,7 @@
 - in `conf/routes`, disable the local datastore rerouting:
      - comment out `-> /data/     com.scalableminds.webknossos.datastore.Routes` with a `#`
 - run `yarn refresh-schema`
-- on the local postgresql database, run with SQL: `insert into webknossos.datastores(name, url, key, typ, isdeleted) values('standalone-9090', 'http://localhost:9000', 'something-secur3', 'webknossos-store', false)`
+- on the local postgresql database, run with SQL: `insert into webknossos.datastores(name, url, key, typ, isdeleted) values('standalone-9090', 'http://localhost:9090', 'something-secur3', 'webknossos-store', false)`
 
 next, you need three shells in wK base dir:
 - in the first, run `./fossildb/run.sh`
