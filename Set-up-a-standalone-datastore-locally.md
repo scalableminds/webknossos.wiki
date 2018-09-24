@@ -4,6 +4,35 @@
      - add `enabled = false` within the `datastore { … } ` block
 - in `conf/routes`, disable the local datastore rerouting:
      - comment out `-> /data/     com.scalableminds.webknossos.datastore.Routes` with a `#`
+
+```diff
+diff --git a/conf/application.conf b/conf/application.conf
+index 2bc1cb96c..e99c17e5c 100644
+--- a/conf/application.conf
++++ b/conf/application.conf
+@@ -6,10 +6,10 @@ application {
+
+ play.modules.enabled += "WebKnossosModule"
+ play.modules.enabled += "SilhouetteModule"
+-play.modules.enabled += "com.scalableminds.webknossos.datastore.DataStoreModule"
++// play.modules.enabled += "com.scalableminds.webknossos.datastore.DataStoreModule"
+
+ datastore {
+-  enabled = true
++  enabled = false
+   key = "something-secure"
+   name = "localhost"
+   debugMode = true
+diff --git a/conf/routes b/conf/routes
+index 63964eac1..b80edb5ea 100644
+--- a/conf/routes
++++ b/conf/routes
+@@ -1,2 +1,2 @@
+ -> /          webknossos.Routes
+--> /data/     com.scalableminds.webknossos.datastore.Routes
++# -> /data/     com.scalableminds.webknossos.datastore.Routes
+```
+
 - run `yarn refresh-schema`
 - on the local postgresql database, run with SQL: `insert into webknossos.datastores(name, url, key, isForeign, isDeleted) values('standalone-9090', 'http://localhost:9090', 'something-secur3', false, false)`
 
