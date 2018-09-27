@@ -8,8 +8,6 @@
 - run `yarn refresh-schema`
 - on the local postgresql database, run with SQL: `insert into webknossos.tracingstores(name, url, key, isDeleted) values('standalone-9050', 'http://localhost:9050', 'something-secur3', false)`
 
-- Right now this is also necessary (needs to be fixed before merge, though): in TracingStoreModule.scala, comment in the line `bind(classOf[AbstractWebKnossosServer]).to(classOf[WebKnossosServer]).asEagerSingleton()` (this breaks the local one though)
-
 next, you need three shells in wK base dir:
 - in the first, run `./fossildb/run.sh`
 - in the second, run `sbt "webknossosTracingstore/run 9050 -Dconfig.file=webknossos-tracingstore/conf/standalone-tracingstore.conf"`
