@@ -10,7 +10,7 @@ After merging changes to the sql schema into your branch, some manual steps are 
  - apply the evolutions in the correct order, e.g. by copying their content to a pgadmin query tool that is connected to your db and executing them there.
 
 ## (2) Update the Slick access code
- - run `rm target/scala-2.11/src_managed/schema/com/scalableminds/webknossos/schema/Tables.scala` so that the scala compiler subsequently recreates it from the now up-to-date schema in your db
+ - run `rm target/scala-2.12/src_managed/schema/com/scalableminds/webknossos/schema/Tables.scala` so that the scala compiler subsequently recreates it from the now up-to-date schema in your db
 
 
 ## Still trouble?
