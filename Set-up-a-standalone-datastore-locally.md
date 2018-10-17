@@ -1,3 +1,4 @@
+(Related: [[Set up a standalone tracingstore locally]])
 
 - in `conf/application.conf`, disable the local datastore:
      - comment out `play.modules.enabled += com.scalableminds.webknossos.datastore.DataStoreModule"` with a `//`
@@ -36,10 +37,9 @@ index 63964eac1..b80edb5ea 100644
 - run `yarn refresh-schema`
 - on the local postgresql database, run with SQL: `insert into webknossos.datastores(name, url, key, isForeign, isDeleted) values('standalone-9090', 'http://localhost:9090', 'something-secur3', false, false)`
 
-next, you need three shells in wK base dir:
-- in the first, run `./fossildb/run.sh`
-- in the second, run `sbt "webknossosDatastore/run 9090 -Dconfig.file=webknossos-datastore/conf/standalone-datastore.conf"`
-- in the third, run `sbt run` (without the `./`)
+next, you need two shells in wK base dir:
+- in the first, run `sbt "webknossosDatastore/run 9090 -Dconfig.file=webknossos-datastore/conf/standalone-datastore.conf"`
+- in the second, run `./sbt run`
 
 next, in a browser
 - navigate to `localhost:9000` to make wK launch
