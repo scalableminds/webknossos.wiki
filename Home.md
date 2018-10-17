@@ -19,6 +19,7 @@
 ### Dev Tools
 - [[WebGL Dev Tools]]
 - [[Set up a standalone datastore locally]]
+- [[Set up a standalone tracingstore locally]]
 - [[Fix compilation errors after merging schema changes]]
 
 ### Past Performance Measurements
