@@ -8,7 +8,7 @@ play.http.router = "noTS.Routes"
 ```
 - on the local postgresql database, run with SQL:
   - `delete from webknossos.tracingstores where name = 'localhost';`
-- on the local postgresql database, run with SQL: `insert into webknossos.tracingstores(name, url, key, isDeleted) values('standalone-9050', 'http://localhost:9050', 'something-secur3', false)`
+  - `insert into webknossos.tracingstores(name, url, key, isDeleted) values('standalone-9050', 'http://localhost:9050', 'something-secur3', false)`
 
 next, you need three shells in wK base dir:
 - in the first, run `./fossildb/run.sh`
