@@ -1,6 +1,6 @@
 (Related: [[Set up a standalone datastore locally]])
 
-- disable the local tracingstore by adding three lines to `conf/application.conf`:
+- disable the local tracingstore by adding three lines to the end of `conf/application.conf`:
 ```
 play.modules.disabled += "com.scalableminds.webknossos.tracingstore.TracingStoreModule"
 tracingstore.enabled = false
