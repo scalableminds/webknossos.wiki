@@ -4,7 +4,7 @@
 
 ### Infrastructure
 - [Production setup](Production-setup)
-- [[Docker Test setup]]
+- [[Try setup]]
 
 ### Testing
 - [[Testing]]
