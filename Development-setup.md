@@ -1,4 +1,4 @@
-# Try setup with Docker
+# Development setup with Docker
 
 As the webKnossos readme says, you can try webKnossos by cloning the repository and running
 
