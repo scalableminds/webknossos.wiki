@@ -4,7 +4,6 @@
 
 ### Infrastructure
 - [Production setup](Production-setup)
-- [[Try setup]]
 
 ### Testing
 - [[Testing]]
