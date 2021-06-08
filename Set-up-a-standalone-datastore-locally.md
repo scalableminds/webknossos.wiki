@@ -3,7 +3,6 @@
 - disable the local datastore by adding three lines to the end of `conf/application.conf`:
 ```
 play.modules.disabled += "com.scalableminds.webknossos.datastore.DataStoreModule"
-datastore.enabled = false
 play.http.router = "noDS.Routes"
 ```
 
