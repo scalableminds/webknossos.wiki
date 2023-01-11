@@ -6,7 +6,7 @@ After merging changes to the sql schema into your branch, some manual steps are 
  - run `yarn refresh-schema` to drop your db’s contents and load a fresh schema from schema.sql
 ### (1b) OR: Keep your data with evolutions
  - `conf/evolutions/` contains sql code to migrate your data to newer schema versions.
- - to help you figure out which ones you need, you can optionally run `tools/postgres/diff_schema.sh tools/postgres/schema.sql DB`
+ - to help you figure out which ones you need, you can optionally run `tools/postgres/diff_schema.js tools/postgres/schema.sql DB`
  - apply the evolutions in the correct order, e.g. by copying their content to a pgadmin query tool that is connected to your db and executing them there.
 
 ## (2) Update the Slick access code
