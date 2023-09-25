@@ -8,7 +8,7 @@ play.http.router = "noDS.Routes"
 
 - on the local postgresql database, run with SQL:
   - `delete from webknossos.datastores where name = 'localhost';`
-  - `insert into webknossos.datastores(name, url, publicUrl, key, isForeign, isDeleted) values('standalone-9090', 'http://localhost:9090', 'http://localhost:9090', 'something-secur3', false, false);`
+  - `insert into webknossos.datastores(name, url, publicUrl, key, isDeleted) values('standalone-9090', 'http://localhost:9090', 'http://localhost:9090', 'something-secur3', false);`
 
 - next, you need two shells in wK base dir:
   - in the first, run `sbt "webknossosDatastore/run 9090 -Dconfig.file=webknossos-datastore/conf/standalone-datastore.conf"`
