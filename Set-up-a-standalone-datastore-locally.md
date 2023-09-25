@@ -12,7 +12,7 @@ play.http.router = "noDS.Routes"
 
 - next, you need two shells in wK base dir:
   - in the first, run `sbt "webknossosDatastore/run 9090 -Dconfig.file=webknossos-datastore/conf/standalone-datastore.conf"`
-  - in the second, run `sbt run`
+  - in the second, run `yarn start`
 
 - next, in a browser
   - navigate to wK at `localhost:9000` and click refresh in the database list. This will take a while (datastore needs to launch). You should then see datasets.
